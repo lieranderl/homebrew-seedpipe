@@ -4,22 +4,22 @@
 class Seedpipe < Formula
   desc "Stream media from BitTorrent v1 torrents over HTTP"
   homepage "https://github.com/lieranderl/seedpipe"
-  version "0.3.0"
+  version "0.3.1"
   license "Apache-2.0"
 
   on_macos do
-    url "https://github.com/lieranderl/seedpipe/releases/download/v0.3.0/seedpipe-0.3.0-macos-universal.tar.gz"
-    sha256 "f4c331cb094793ca73d8d205c412e2d639b2fcfe63fe35c84e9cc046b3ecc232"
+    url "https://github.com/lieranderl/seedpipe/releases/download/v0.3.1/seedpipe-0.3.1-macos-universal.tar.gz"
+    sha256 "97a3e923d543f717f91fef0f145239ffdbd5abec8390f76766c122d100a3d08a"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v0.3.0/seedpipe-0.3.0-linux-x86_64.tar.gz"
-      sha256 "507fb8ae5f8425a460d1bbfa996040f0846743d8e42717e0e4c5c3eb46a8b56e"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v0.3.1/seedpipe-0.3.1-linux-x86_64.tar.gz"
+      sha256 "ffba2b81fe60d086c5bff5e83955d00a14f8801c4c0ad1c3bbd49ef7744043a1"
     end
     on_arm do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v0.3.0/seedpipe-0.3.0-linux-aarch64.tar.gz"
-      sha256 "0b36708d6128b5a7941d51c39ca084a39c5075b8d845c0eb71d5a30884ac444a"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v0.3.1/seedpipe-0.3.1-linux-aarch64.tar.gz"
+      sha256 "af67d88dbba720431a08f9276207b5e497c109cee3820c372f3328985b111cc9"
     end
   end
 
