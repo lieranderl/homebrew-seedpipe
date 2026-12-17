@@ -1,15 +1,15 @@
 class SeedpipeHls < Formula
   desc "Stream media from BitTorrent torrents with desktop HLS playback"
   homepage "https://github.com/lieranderl/seedpipe"
-  version "1.2.0"
+  version "1.2.1"
   license "Apache-2.0"
 
   depends_on "glib"
   depends_on "gstreamer"
 
   on_macos do
-    url "https://github.com/lieranderl/seedpipe/releases/download/v1.2.0/seedpipe-1.2.0-macos-universal-hls.tar.gz"
-    sha256 "ef07ea0ac54cba2ea2906b838ac9c23d1d0135b560c2e16dc54969e03ffca254"
+    url "https://github.com/lieranderl/seedpipe/releases/download/v1.2.1/seedpipe-1.2.1-macos-universal-hls.tar.gz"
+    sha256 "092d029a5bc18a9310bd73993b8516a34bb8d279eb9ac4a7ef9afacdb8d90e14"
 
     depends_on "gettext"
   end
@@ -18,12 +18,12 @@ class SeedpipeHls < Formula
     depends_on "patchelf" => :build
 
     on_intel do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v1.2.0/seedpipe-1.2.0-linux-x86_64-hls.tar.gz"
-      sha256 "0d86dd8ee074b2d1d2541be2be7e115e6318d6ca3efffe7edd2e23a9d5a311f7"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v1.2.1/seedpipe-1.2.1-linux-x86_64-hls.tar.gz"
+      sha256 "6535a8db56d958587a33bc5cadca4ee446adb967489d34daa8d43d6c4539a745"
     end
     on_arm do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v1.2.0/seedpipe-1.2.0-linux-aarch64-hls.tar.gz"
-      sha256 "ee29dbee29117e274c115618835958c91566445a6270aab6c5f727e51172c2a5"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v1.2.1/seedpipe-1.2.1-linux-aarch64-hls.tar.gz"
+      sha256 "ce456afc0013009d104cff9e800fb0a658c92ef7b86d56f4bf84e2cbcfccea7e"
     end
   end
 
