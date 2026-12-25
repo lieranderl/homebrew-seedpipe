@@ -4,28 +4,62 @@
 class Seedpipe < Formula
   desc "Stream media from BitTorrent v1 torrents over HTTP"
   homepage "https://github.com/lieranderl/seedpipe"
-  version "1.5.2"
+  version "1.6.0"
   license "Apache-2.0"
 
   on_macos do
-    url "https://github.com/lieranderl/seedpipe/releases/download/v1.5.2/seedpipe-1.5.2-macos-universal.tar.gz"
-    sha256 "c19b57265c9270e09dbc5d76b3e9435c485cbe15018322e971c4c84a473b74a9"
+    url "https://github.com/lieranderl/seedpipe/releases/download/v1.6.0/seedpipe-1.6.0-macos-universal.tar.gz"
+    sha256 "9e95f7cb5b5ef39d31989cd8484de3ff526d49e2688bbdd06301bf1c1943b5ef"
   end
 
   on_linux do
+    depends_on "patchelf" => :build
+
     on_intel do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v1.5.2/seedpipe-1.5.2-linux-x86_64.tar.gz"
-      sha256 "2aafd872a859dddaee2f4e5cff50cd3644d63ca91e64aba62b638084b11f79f5"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v1.6.0/seedpipe-1.6.0-linux-x86_64.tar.gz"
+      sha256 "9c48d14f5ee20d6a99b46ccef82c97576bbed50f41c3f07d6f99fd4d0b58667d"
     end
     on_arm do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v1.5.2/seedpipe-1.5.2-linux-aarch64.tar.gz"
-      sha256 "fffe881d23478d104a7876001d2c4ccfe168ce0afc20bac7ab5c8002e3b5af36"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v1.6.0/seedpipe-1.6.0-linux-aarch64.tar.gz"
+      sha256 "971b7d8a01c0690d894a9a75c3307ec90fd9895413a70f41ce8e822bc21be167"
     end
   end
 
+  # GStreamer is only for `serve --web-hls` and brings about 110 formulae, so
+  # it is the user's to install (see caveats). opt_lib is a fixed path: the
+  # worker finds GStreamer there whenever it is installed.
   def install
+    worker = "seedpipe-hls-worker"
+    gst_lib = Formula["gstreamer"].opt_lib
+    glib_lib = Formula["glib"].opt_lib
+    if OS.mac?
+      # The release worker targets the upstream framework. Resolve its direct
+      # dependencies from Homebrew and re-sign the modified executable.
+      framework = "/Library/Frameworks/GStreamer.framework/Versions/1.0/lib"
+      system "install_name_tool",
+             "-rpath", "#{framework}/pkgconfig/../../lib", gst_lib,
+             "-rpath", framework, glib_lib,
+             "-add_rpath", Formula["gettext"].opt_lib, worker
+      system "codesign", "--force", "--sign", "-", worker
+    else
+      system "patchelf", "--set-rpath", [gst_lib, glib_lib].join(":"), worker
+    end
+
     bin.install "seedpipe"
-    doc.install "README.md", "LICENSE", "NOTICE", "THIRD-PARTY-LICENSES.txt"
+    # The daemon looks in libexec too. In bin it would clash with the worker
+    # that seedpipe-hls 1.5.2 and older link there.
+    libexec.install worker
+    doc.install "README.md", "HLS.md", "LICENSE", "NOTICE", "THIRD-PARTY-LICENSES.txt"
+  end
+
+  def caveats
+    text = <<~EOS
+      To play MKV files in a desktop browser, install GStreamer and turn on HLS:
+        brew install gstreamer
+        seedpipe serve --web-ui --web-hls
+    EOS
+    text += "This needs a system with glibc 2.39 or later.\n" if OS.linux?
+    text
   end
 
   # `brew services start seedpipe`: the daemon under launchd or systemd, with
@@ -41,5 +75,6 @@ class Seedpipe < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/seedpipe --version")
     assert_match "BitTorrent", shell_output("#{bin}/seedpipe --help")
+    assert_predicate libexec/"seedpipe-hls-worker", :executable?
   end
 end

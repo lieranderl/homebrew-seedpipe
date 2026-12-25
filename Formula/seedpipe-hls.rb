@@ -1,15 +1,19 @@
+# The former HLS package. seedpipe carries the HLS worker itself now, so this
+# is the same archive under the old names, with GStreamer. It does not depend on
+# seedpipe: Homebrew trusts a tap's formulae one by one, and an upgrade would
+# fail for everyone who only ever installed this one.
 class SeedpipeHls < Formula
-  desc "Stream media from BitTorrent torrents with desktop HLS playback"
+  desc "Former HLS package: seedpipe together with GStreamer"
   homepage "https://github.com/lieranderl/seedpipe"
-  version "1.5.2"
+  version "1.6.0"
   license "Apache-2.0"
 
   depends_on "glib"
   depends_on "gstreamer"
 
   on_macos do
-    url "https://github.com/lieranderl/seedpipe/releases/download/v1.5.2/seedpipe-1.5.2-macos-universal-hls.tar.gz"
-    sha256 "488e09cb5a11a4e7e7269782a1fc6b43f682ec9012c7ab37ae17b41fd931825e"
+    url "https://github.com/lieranderl/seedpipe/releases/download/v1.6.0/seedpipe-1.6.0-macos-universal.tar.gz"
+    sha256 "9e95f7cb5b5ef39d31989cd8484de3ff526d49e2688bbdd06301bf1c1943b5ef"
 
     depends_on "gettext"
   end
@@ -18,12 +22,12 @@ class SeedpipeHls < Formula
     depends_on "patchelf" => :build
 
     on_intel do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v1.5.2/seedpipe-1.5.2-linux-x86_64-hls.tar.gz"
-      sha256 "8ff63210d0eb41d285a08c5143ee481ff017a95b5edd9ba0139933799d0272d2"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v1.6.0/seedpipe-1.6.0-linux-x86_64.tar.gz"
+      sha256 "9c48d14f5ee20d6a99b46ccef82c97576bbed50f41c3f07d6f99fd4d0b58667d"
     end
     on_arm do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v1.5.2/seedpipe-1.5.2-linux-aarch64-hls.tar.gz"
-      sha256 "e93cd6b504c601d9020b59ec53114025bf0003391e5bda7aa88afca3c2d60849"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v1.6.0/seedpipe-1.6.0-linux-aarch64.tar.gz"
+      sha256 "971b7d8a01c0690d894a9a75c3307ec90fd9895413a70f41ce8e822bc21be167"
     end
   end
 
@@ -47,6 +51,18 @@ class SeedpipeHls < Formula
     bin.install "seedpipe" => "seedpipe-hls"
     bin.install worker
     doc.install "README.md", "HLS.md", "LICENSE", "NOTICE", "THIRD-PARTY-LICENSES.txt"
+  end
+
+  def caveats
+    <<~EOS
+      seedpipe now includes HLS, and seedpipe-hls will be removed in a later
+      release. To switch, keep GStreamer and drop this package:
+        brew install gstreamer lieranderl/seedpipe/seedpipe
+        brew uninstall seedpipe-hls
+      If seedpipe-hls runs as a service, point it at seedpipe before that, with
+      any other options you gave it:
+        seedpipe service install -- --web-ui --web-hls
+    EOS
   end
 
   test do
