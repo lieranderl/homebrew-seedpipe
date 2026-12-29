@@ -5,15 +5,15 @@
 class SeedpipeHls < Formula
   desc "Former HLS package: seedpipe together with GStreamer"
   homepage "https://github.com/lieranderl/seedpipe"
-  version "1.8.0"
+  version "1.9.0"
   license "Apache-2.0"
 
   depends_on "glib"
   depends_on "gstreamer"
 
   on_macos do
-    url "https://github.com/lieranderl/seedpipe/releases/download/v1.8.0/seedpipe-1.8.0-macos-universal.tar.gz"
-    sha256 "4c1c99da88002cc424ac88e53dc2d87e9f25c0a39d850dc2fd6d3a90b0d640fd"
+    url "https://github.com/lieranderl/seedpipe/releases/download/v1.9.0/seedpipe-1.9.0-macos-universal.tar.gz"
+    sha256 "6ce1388bb1bd3cb6afe8b53c5af6ca182ad060fa818f7b884011a1cb0db615ee"
 
     depends_on "gettext"
   end
@@ -22,12 +22,12 @@ class SeedpipeHls < Formula
     depends_on "patchelf" => :build
 
     on_intel do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v1.8.0/seedpipe-1.8.0-linux-x86_64.tar.gz"
-      sha256 "ac07f39f78e4143c6fdf729f4a7f0a255921c02976b28f38ac4b223a11e20080"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v1.9.0/seedpipe-1.9.0-linux-x86_64.tar.gz"
+      sha256 "dd41d3066dc49a5ba0fa6a2b139dd1b604f13198e5a39e3b827c3f08e1fc07d8"
     end
     on_arm do
-      url "https://github.com/lieranderl/seedpipe/releases/download/v1.8.0/seedpipe-1.8.0-linux-aarch64.tar.gz"
-      sha256 "07c4c2f6ad8a88d579e515ca79fd2e8ad5b921dd916e53b44e3c0c1b948ff051"
+      url "https://github.com/lieranderl/seedpipe/releases/download/v1.9.0/seedpipe-1.9.0-linux-aarch64.tar.gz"
+      sha256 "d0932c7f27e81fdd03caeb0a442169637061c6efbbd3a01eb2ca2fbeec2abc90"
     end
   end
 
